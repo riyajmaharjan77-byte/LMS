@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.urls import path
-from base.views import (register_view, login_view, logout_view, home_view,borrow_list_view, user_list_view, user_borrow_list_view, return_book_view, add_book_view,admin_user_detail_view, borrow_book_for_user_view,borrow_book_view)
+from base.views import register_view, login_view, logout_view, home_view,borrow_list_view, user_list_view, user_borrow_list_view, return_book_view, add_book_view,admin_user_detail_view, borrow_book_for_user_view,borrow_book_view
 from base.Api_views import UserViewSet, LoginViewSet, BookViewSet, BorrowRecordViewSet
 
 
@@ -41,7 +41,7 @@ borrow_detail = BorrowRecordViewSet.as_view({
 })
 
 # Login endpoint
-login_view = LoginViewSet.as_view({'post': 'create'})
+api_login_view = LoginViewSet.as_view({'post': 'create'})
 
 
 
@@ -105,6 +105,6 @@ urlpatterns = [
     path('api/borrow-records/<int:pk>/', borrow_detail, name='api-borrow-detail'),
 
     # Login
-    path('api/login/', login_view, name='api-login'),
+    path('api/login/', api_login_view, name='api-login'),
 
 ]
